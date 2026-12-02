@@ -1,5 +1,4 @@
 const express = require("express");
-
 const router = express.Router();
 
 const {
@@ -10,40 +9,10 @@ const {
   deleteCourier,
 } = require("../controllers/courierController");
 
-const authMiddleware = require("../middlewares/authMiddleware");
-const authorizeRoles = require("../middlewares/roleMiddleware");
-
-router.post(
-  "/",
-  authMiddleware,
-  authorizeRoles("admin"),
-  createCourier
-);
-
-router.get(
-  "/",
-  authMiddleware,
-  getCouriers
-);
-
-router.get(
-  "/:id",
-  authMiddleware,
-  getCourier
-);
-
-router.put(
-  "/:id",
-  authMiddleware,
-  authorizeRoles("admin"),
-  updateCourier
-);
-
-router.delete(
-  "/:id",
-  authMiddleware,
-  authorizeRoles("admin"),
-  deleteCourier
-);
+router.post("/", createCourier);
+router.get("/", getCouriers);
+router.get("/:id", getCourier);
+router.put("/:id", updateCourier);
+router.delete("/:id", deleteCourier);
 
 module.exports = router;
