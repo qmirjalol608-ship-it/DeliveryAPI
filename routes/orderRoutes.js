@@ -1,5 +1,4 @@
 const express = require("express");
-
 const router = express.Router();
 
 const {
@@ -16,41 +15,11 @@ const {
   updateOrderValidator,
 } = require("../validators/orderValidator");
 
-const authMiddleware = require("../middlewares/authMiddleware");
-const authorizeRoles = require("../middlewares/roleMiddleware");
-
-router.post(
-  "/",
-  authMiddleware,
-  authorizeRoles("admin", "manager"),
-  orderValidator,
-  createOrder
-);
-
-router.get(
-  "/stats",
-  authMiddleware,
-  authorizeRoles("admin", "manager"),
-  stats
-);
-
-router.get("/", authMiddleware, getOrders);
-
-router.get("/:id", authMiddleware, getOrder);
-
-router.put(
-  "/:id",
-  authMiddleware,
-  authorizeRoles("admin", "manager"),
-  updateOrderValidator,
-  updateOrder
-);
-
-router.delete(
-  "/:id",
-  authMiddleware,
-  authorizeRoles("admin"),
-  deleteOrder
-);
+router.post("/", orderValidator, createOrder);
+router.get("/stats", stats);
+router.get("/", getOrders);
+router.get("/:id", getOrder);
+router.put("/:id", updateOrderValidator, updateOrder);
+router.delete("/:id", deleteOrder);
 
 module.exports = router;
